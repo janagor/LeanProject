@@ -11,6 +11,24 @@ This repository contains a template for blueprint-driven formalization projects 
 Ensure that you have a functioning Lean 4 installation. If you do not, please follow
 the [Lean installation guide](https://leanprover-community.github.io/get_started.html).
 
+### Development with Nix
+
+With Nix and flakes enabled, enter the development environment from the repository root:
+
+```bash
+nix develop
+lake exe cache get
+lake build
+```
+
+The shell provides Elan, Git, curl, and Python for the customization script. Elan installs
+the Lean and Lake version specified by `lean-toolchain` on first use, which requires
+network access. The flake supports x86-64 and ARM64 Linux, and Apple Silicon macOS.
+
+`flake.lock` pins nixpkgs unstable for reproducibility. Run `nix flake update` to update
+it, and `nix fmt` to format `flake.nix`. Blueprint dependencies are installed separately
+as described in [Blueprint](#blueprint).
+
 ## Use this Template
 
 To create a new repository using this template, ensure you are on the correct repository page
